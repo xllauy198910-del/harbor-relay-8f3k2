@@ -45,7 +45,9 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o
 
 # ---- final image ----
 FROM alpine:3.20
-RUN apk add --no-cache ca-certificates
+# netcat-openbsd: reliable `nc -vz -w` for start.sh gateway probes
+# (BusyBox nc in the base image may lack -z).
+RUN apk add --no-cache ca-certificates netcat-openbsd
 COPY rootfs/ /
 COPY --from=fetch /tmp/core /usr/local/bin/core
 COPY --from=fetch /tmp/edge /usr/local/bin/edge
