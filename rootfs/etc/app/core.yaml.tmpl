@@ -5,7 +5,7 @@
 # name (core -t: "'VN-Tn' not found"), so each single-candidate group
 # uses `use: [vn]` + `filter: "^VN-Tn$"` to contain only that candidate.
 mode: rule
-log-level: warning
+log-level: info
 ipv6: false
 external-controller: 127.0.0.1:19090
 dns:
@@ -112,87 +112,96 @@ proxy-providers:
     health-check:
       enable: true
       url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      interval: 120
+      timeout: 20000
+      lazy: true
 proxy-groups:
   - name: HOME-VN
     type: fallback
     use:
       - vn
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G1
     type: fallback
     use:
       - vn
     filter: "^VN-T1$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G2
     type: fallback
     use:
       - vn
     filter: "^VN-T2$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G3
     type: fallback
     use:
       - vn
     filter: "^VN-T3$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G4
     type: fallback
     use:
       - vn
     filter: "^VN-T4$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G5
     type: fallback
     use:
       - vn
     filter: "^VN-T5$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G6
     type: fallback
     use:
       - vn
     filter: "^VN-T6$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G7
     type: fallback
     use:
       - vn
     filter: "^VN-T7$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
   - name: VN-G8
     type: fallback
     use:
       - vn
     filter: "^VN-T8$"
     url: "http://www.gstatic.com/generate_204"
-    interval: 10
-    lazy: false
+    interval: 120
+    timeout: 20000
+    lazy: true
 rules:
-  # Force IPv4-exit testing: a gateway whose only working egress is
-  # IPv6 (e.g. Cloudflare WARP) must fail here instead of passing 204
-  # with a non-VN IPv6 exit. A gateway with native VN IPv6 still has
-  # its IPv4 VN exit, so rejecting ::/0 does not hurt good gateways.
-  - IP-CIDR6,::/0,REJECT
+  # NOTE (v3): no IPv6 REJECT rule. Gateway egress was never actually
+  # proven (earlier US/WARP reading was a local test-client routing
+  # bug), and rejecting ::/0 may kill the only working egress path
+  # these gateways have. Exit country/residential is judged by the
+  # external verifier instead.
   - IN-NAME,in-vn,HOME-VN
   - IN-NAME,in-vn1,VN-G1
   - IN-NAME,in-vn2,VN-G2
