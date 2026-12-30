@@ -1,0 +1,6 @@
+.git
+.env
+*.env
+rootfs/etc/app/core.yaml
+rootfs/etc/app/edge.conf
+rootfs/etc/app/feed/
