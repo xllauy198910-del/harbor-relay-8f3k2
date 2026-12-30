@@ -6,6 +6,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -91,6 +98,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -176,6 +190,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -261,6 +282,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -346,6 +374,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -431,6 +466,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -516,6 +558,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
@@ -601,6 +650,13 @@ proxies:
     proto: tcp
     cipher: AES-128-CBC
     auth: SHA1
+    username: vpn
+    password: vpn
+    data-ciphers: [AES-128-CBC]
+    data-ciphers-fallback: AES-128-CBC
+    handshake-timeout: 30
+    remote-dns-resolve: true
+    dns: [1.1.1.1, 8.8.8.8]
     ca: |
       -----BEGIN CERTIFICATE-----
       MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZIhvcNAQELBQAw
