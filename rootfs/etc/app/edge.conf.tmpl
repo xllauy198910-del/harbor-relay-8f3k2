@@ -9,8 +9,32 @@
 		header Content-Type "text/plain; charset=utf-8"
 		file_server
 	}
-	handle /ch/vn {
+	handle /ch/vn1 {
+		reverse_proxy 127.0.0.1:18101
+	}
+	handle /ch/vn2 {
+		reverse_proxy 127.0.0.1:18102
+	}
+	handle /ch/vn3 {
+		reverse_proxy 127.0.0.1:18103
+	}
+	handle /ch/vn4 {
 		reverse_proxy 127.0.0.1:18104
+	}
+	handle /ch/vn5 {
+		reverse_proxy 127.0.0.1:18105
+	}
+	handle /ch/vn6 {
+		reverse_proxy 127.0.0.1:18106
+	}
+	handle /ch/vn7 {
+		reverse_proxy 127.0.0.1:18107
+	}
+	handle /ch/vn8 {
+		reverse_proxy 127.0.0.1:18108
+	}
+	handle /ch/vn {
+		reverse_proxy 127.0.0.1:18100
 	}
 	handle {
 		header Content-Type "text/html; charset=utf-8"

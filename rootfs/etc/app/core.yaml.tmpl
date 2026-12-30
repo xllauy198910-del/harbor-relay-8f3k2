@@ -1,3 +1,9 @@
+# TEST VARIANT: one listener per candidate gateway (VN-T1..VN-T8 in the
+# provider seed file) so each gateway's exit can be verified in isolation.
+# /ch/vn (port 18100) keeps the all-candidates fallback group.
+# NOTE: a group's `proxies:` list cannot reference provider proxies by
+# name (core -t: "'VN-Tn' not found"), so each single-candidate group
+# uses `use: [vn]` + `filter: "^VN-Tn$"` to contain only that candidate.
 mode: rule
 log-level: warning
 ipv6: false
@@ -11,11 +17,91 @@ dns:
 listeners:
   - name: in-vn
     type: vless
-    port: 18104
+    port: 18100
     listen: 127.0.0.1
     udp: true
     allow-insecure: true
     ws-path: "/ch/vn"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn1
+    type: vless
+    port: 18101
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn1"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn2
+    type: vless
+    port: 18102
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn2"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn3
+    type: vless
+    port: 18103
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn3"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn4
+    type: vless
+    port: 18104
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn4"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn5
+    type: vless
+    port: 18105
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn5"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn6
+    type: vless
+    port: 18106
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn6"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn7
+    type: vless
+    port: 18107
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn7"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn8
+    type: vless
+    port: 18108
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn8"
     users:
       - username: u
         uuid: "${APP_UUID}"
@@ -37,6 +123,83 @@ proxy-groups:
     url: "http://www.gstatic.com/generate_204"
     interval: 10
     lazy: false
+  - name: VN-G1
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T1$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: VN-G2
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T2$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: VN-G3
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T3$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: VN-G4
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T4$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: VN-G5
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T5$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: VN-G6
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T6$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: VN-G7
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T7$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: VN-G8
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T8$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
 rules:
+  # Force IPv4-exit testing: a gateway whose only working egress is
+  # IPv6 (e.g. Cloudflare WARP) must fail here instead of passing 204
+  # with a non-VN IPv6 exit. A gateway with native VN IPv6 still has
+  # its IPv4 VN exit, so rejecting ::/0 does not hurt good gateways.
+  - IP-CIDR6,::/0,REJECT
   - IN-NAME,in-vn,HOME-VN
+  - IN-NAME,in-vn1,VN-G1
+  - IN-NAME,in-vn2,VN-G2
+  - IN-NAME,in-vn3,VN-G3
+  - IN-NAME,in-vn4,VN-G4
+  - IN-NAME,in-vn5,VN-G5
+  - IN-NAME,in-vn6,VN-G6
+  - IN-NAME,in-vn7,VN-G7
+  - IN-NAME,in-vn8,VN-G8
   - MATCH,REJECT
