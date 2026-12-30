@@ -39,7 +39,7 @@ for f in "$APP_DIR"/seeds/*.yaml; do
   b=$(basename "$f")
   # TEST VARIANT: always overwrite, so a stale list left in /tmp by a
   # previous deployment (possibly rewritten by refresh under different
-  # names) can never shadow the fixed VN-T1..VN-T8 candidate set.
+  # names) can never shadow the fixed VN-T1..VN-T20 candidate set.
   cp "$f" "$LIST_DIR/$b"
 done
 
@@ -59,9 +59,10 @@ fi
 # Startup TCP reachability probes for the seed gateways (diagnostic
 # only): tells apart "gateway port unreachable from this host" from
 # "OpenVPN handshake/auth failing". Runs in the background so startup
-# is never blocked; sequential with a 5s timeout each, so the whole
-# sweep finishes within ~40s. Final image has netcat-openbsd (see
-# Dockerfile); the fallback covers BusyBox nc without -z.
+# is never blocked; probes run in parallel (5s timeout each) so the
+# whole 20-gateway sweep finishes in ~5s. Final image has
+# netcat-openbsd (see Dockerfile); the fallback covers BusyBox nc
+# without -z.
 (
   set +e
   awk '
@@ -69,20 +70,23 @@ fi
     /^    server:/ { server = $2 }
     /^    port:/   { print name, server, $2 }
   ' "$APP_DIR/seeds/vn.yaml" | while read -r pname phost pport; do
-    out=$(nc -vz -w 5 "$phost" "$pport" 2>&1)
-    rc=$?
-    case "$out" in
-      *"invalid option"*|*"unrecognized"*|*Usage*|*usage*)
-        out=$(nc -w 5 "$phost" "$pport" </dev/null 2>&1)
-        rc=$?
-        ;;
-    esac
-    if [ "$rc" -eq 0 ]; then
-      echo "probe: $pname $phost:$pport tcp reachable"
-    else
-      echo "probe: $pname $phost:$pport tcp UNREACHABLE (rc=$rc) $out"
-    fi
+    (
+      out=$(nc -vz -w 5 "$phost" "$pport" 2>&1)
+      rc=$?
+      case "$out" in
+        *"invalid option"*|*"unrecognized"*|*Usage*|*usage*)
+          out=$(nc -w 5 "$phost" "$pport" </dev/null 2>&1)
+          rc=$?
+          ;;
+      esac
+      if [ "$rc" -eq 0 ]; then
+        echo "probe: $pname $phost:$pport tcp reachable"
+      else
+        echo "probe: $pname $phost:$pport tcp UNREACHABLE (rc=$rc) $out"
+      fi
+    ) &
   done
+  wait
   echo "probe: sweep done"
 ) &
 
@@ -90,7 +94,7 @@ GOMEMLIMIT=280MiB "$BIN_DIR/core" -d /tmp -f "$APP_DIR/core.yaml" &
 # TEST VARIANT: refresh is disabled on purpose. It would run its first
 # refresh ~300s after start (FIRST_REFRESH_DELAY) and rewrite
 # /tmp/lists/vn.yaml with at most MAX_PER_COUNTRY=3 entries under
-# different names, destroying the fixed VN-T1..VN-T8 candidate set
+# different names, destroying the fixed VN-T1..VN-T20 candidate set
 # that the per-candidate listeners/groups reference. Re-enable by
 # uncommenting the next line once a single winning gateway is chosen.
 # GOMEMLIMIT=48MiB "$BIN_DIR/refresh" &
