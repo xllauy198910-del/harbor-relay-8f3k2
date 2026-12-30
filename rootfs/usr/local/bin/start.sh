@@ -4,8 +4,8 @@
 # starts the three components:
 #   core    = userspace outbound engine (VLESS+WS listener)
 #   edge    = HTTP router (path routing + subscription feed + cover page)
-#   refresh = periodic pool refresher with hot-reload (disabled in the
-#             per-candidate test variant; see bottom of this script)
+#   refresh = periodic pool refresher with hot-reload (intentionally
+#             disabled to preserve the verified gateways; see bottom)
 set -eu
 
 BASE="${APP_BASE:-}"
@@ -37,9 +37,8 @@ fi
 mkdir -p "$LIST_DIR" "$APP_DIR/feed"
 for f in "$APP_DIR"/seeds/*.yaml; do
   b=$(basename "$f")
-  # TEST VARIANT: always overwrite, so a stale list left in /tmp by a
-  # previous deployment (possibly rewritten by refresh under different
-  # names) can never shadow the fixed VN-T1..VN-T20 candidate set.
+  # Always overwrite, so a stale list left in /tmp by a previous
+  # deployment can never shadow the verified VN-H1..VN-H3 seed set.
   cp "$f" "$LIST_DIR/$b"
 done
 
@@ -60,7 +59,7 @@ fi
 # only): tells apart "gateway port unreachable from this host" from
 # "OpenVPN handshake/auth failing". Runs in the background so startup
 # is never blocked; probes run in parallel (5s timeout each) so the
-# whole 20-gateway sweep finishes in ~5s. Final image has
+# whole sweep finishes in ~5s. Final image has
 # netcat-openbsd (see Dockerfile); the fallback covers BusyBox nc
 # without -z.
 (
@@ -91,11 +90,11 @@ fi
 ) &
 
 GOMEMLIMIT=280MiB "$BIN_DIR/core" -d /tmp -f "$APP_DIR/core.yaml" &
-# TEST VARIANT: refresh is disabled on purpose. It would run its first
+# Refresh is intentionally disabled to preserve the verified gateways
+# (VN-H1..VN-H3 in seeds/vn.yaml). If enabled, it would run its first
 # refresh ~300s after start (FIRST_REFRESH_DELAY) and rewrite
-# /tmp/lists/vn.yaml with at most MAX_PER_COUNTRY=3 entries under
-# different names, destroying the fixed VN-T1..VN-T20 candidate set
-# that the per-candidate listeners/groups reference. Re-enable by
-# uncommenting the next line once a single winning gateway is chosen.
+# /tmp/lists/vn.yaml with unverified gateways under different names,
+# replacing the verified set. Do not re-enable without re-verifying
+# exit country and residential status for the refreshed gateways.
 # GOMEMLIMIT=48MiB "$BIN_DIR/refresh" &
 exec env GOMEMLIMIT=64MiB "$BIN_DIR/edge" run --config "$APP_DIR/edge.conf" --adapter caddyfile
