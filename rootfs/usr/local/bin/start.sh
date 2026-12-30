@@ -1,0 +1,57 @@
+#!/bin/sh
+# Harbor service startup.
+# Renders runtime config from templates using environment variables, then
+# starts the three components:
+#   core    = userspace outbound engine (VLESS+WS listener)
+#   edge    = HTTP router (path routing + subscription feed + cover page)
+#   refresh = periodic pool refresher with hot-reload
+set -eu
+
+BASE="${APP_BASE:-}"
+APP_DIR="$BASE/etc/app"
+BIN_DIR="$BASE/usr/local/bin"
+LIST_DIR="${LIST_DIR:-/tmp/lists}"
+
+if [ -z "${APP_UUID:-}" ]; then
+  echo "ERROR: APP_UUID environment variable is not set" >&2
+  exit 1
+fi
+if [ -z "${FEED_TOKEN:-}" ]; then
+  echo "ERROR: FEED_TOKEN environment variable is not set" >&2
+  exit 1
+fi
+case "$APP_UUID" in
+  *[!A-Za-z0-9._-]*) echo "ERROR: APP_UUID contains unsupported characters" >&2; exit 1 ;;
+esac
+case "$FEED_TOKEN" in
+  *[!A-Za-z0-9._-]*) echo "ERROR: FEED_TOKEN contains unsupported characters" >&2; exit 1 ;;
+esac
+
+DOMAIN="${RENDER_EXTERNAL_HOSTNAME:-${APP_DOMAIN:-}}"
+if [ -z "$DOMAIN" ]; then
+  echo "WARNING: neither RENDER_EXTERNAL_HOSTNAME nor APP_DOMAIN is set; feed will use localhost" >&2
+  DOMAIN="localhost"
+fi
+
+mkdir -p "$LIST_DIR" "$APP_DIR/feed"
+for f in "$APP_DIR"/seeds/*.yaml; do
+  b=$(basename "$f")
+  [ -f "$LIST_DIR/$b" ] || cp "$f" "$LIST_DIR/$b"
+done
+
+# Render templates (placeholders: ${APP_UUID}, ${FEED_TOKEN}).
+sed "s|\${APP_UUID}|$APP_UUID|g" "$APP_DIR/core.yaml.tmpl" > "$APP_DIR/core.yaml"
+sed "s|\${FEED_TOKEN}|$FEED_TOKEN|g" "$APP_DIR/edge.conf.tmpl" > "$APP_DIR/edge.conf"
+
+# Subscription feed: base64 of the node link list (same shape as make_feed.py).
+LINK="vless://$APP_UUID@$DOMAIN:443?encryption=none&security=tls&sni=$DOMAIN&fp=chrome&type=ws&host=$DOMAIN&path=%2Fch%2Fvn#VN-Home"
+printf '%s\n' "$LINK" | base64 | tr -d '\n' > "$APP_DIR/feed/list.txt"
+
+if [ "${RENDER_ONLY:-}" = "1" ]; then
+  echo "config rendered (RENDER_ONLY=1, not starting services)"
+  exit 0
+fi
+
+GOMEMLIMIT=280MiB "$BIN_DIR/core" -d /tmp -f "$APP_DIR/core.yaml" &
+GOMEMLIMIT=48MiB "$BIN_DIR/refresh" &
+exec env GOMEMLIMIT=64MiB "$BIN_DIR/edge" run --config "$APP_DIR/edge.conf" --adapter caddyfile
