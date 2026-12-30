@@ -1,9 +1,11 @@
-# TEST VARIANT: one listener per candidate gateway (VN-T1..VN-T8 in the
-# provider seed file) so each gateway's exit can be verified in isolation.
-# /ch/vn (port 18100) keeps the all-candidates fallback group.
+# TEST VARIANT v4: one listener per candidate gateway (VN-T1..VN-T20 in
+# the provider seed file) so each gateway's exit can be verified in
+# isolation. /ch/vn (port 18100) keeps the all-candidates fallback.
 # NOTE: a group's `proxies:` list cannot reference provider proxies by
-# name (core -t: "'VN-Tn' not found"), so each single-candidate group
-# uses `use: [vn]` + `filter: "^VN-Tn$"` to contain only that candidate.
+# name, so each single-candidate group uses `use: [vn]` +
+# `filter: "^VN-Tn$"` to contain only that candidate.
+# Seeds are cert-only (no username/password): adding vpn/vpn in v3
+# caused repeated AUTH_FAILED on VN-T1.
 mode: rule
 log-level: info
 ipv6: false
@@ -105,6 +107,126 @@ listeners:
     users:
       - username: u
         uuid: "${APP_UUID}"
+  - name: in-vn9
+    type: vless
+    port: 18109
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn9"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn10
+    type: vless
+    port: 18110
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn10"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn11
+    type: vless
+    port: 18111
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn11"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn12
+    type: vless
+    port: 18112
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn12"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn13
+    type: vless
+    port: 18113
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn13"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn14
+    type: vless
+    port: 18114
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn14"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn15
+    type: vless
+    port: 18115
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn15"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn16
+    type: vless
+    port: 18116
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn16"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn17
+    type: vless
+    port: 18117
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn17"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn18
+    type: vless
+    port: 18118
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn18"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn19
+    type: vless
+    port: 18119
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn19"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-vn20
+    type: vless
+    port: 18120
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/vn20"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
 proxy-providers:
   vn:
     type: file
@@ -196,12 +318,115 @@ proxy-groups:
     interval: 120
     timeout: 20000
     lazy: true
+  - name: VN-G9
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T9$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G10
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T10$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G11
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T11$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G12
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T12$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G13
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T13$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G14
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T14$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G15
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T15$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G16
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T16$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G17
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T17$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G18
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T18$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G19
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T19$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
+  - name: VN-G20
+    type: fallback
+    use:
+      - vn
+    filter: "^VN-T20$"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 120
+    timeout: 20000
+    lazy: true
 rules:
-  # NOTE (v3): no IPv6 REJECT rule. Gateway egress was never actually
-  # proven (earlier US/WARP reading was a local test-client routing
-  # bug), and rejecting ::/0 may kill the only working egress path
-  # these gateways have. Exit country/residential is judged by the
-  # external verifier instead.
   - IN-NAME,in-vn,HOME-VN
   - IN-NAME,in-vn1,VN-G1
   - IN-NAME,in-vn2,VN-G2
@@ -211,4 +436,16 @@ rules:
   - IN-NAME,in-vn6,VN-G6
   - IN-NAME,in-vn7,VN-G7
   - IN-NAME,in-vn8,VN-G8
+  - IN-NAME,in-vn9,VN-G9
+  - IN-NAME,in-vn10,VN-G10
+  - IN-NAME,in-vn11,VN-G11
+  - IN-NAME,in-vn12,VN-G12
+  - IN-NAME,in-vn13,VN-G13
+  - IN-NAME,in-vn14,VN-G14
+  - IN-NAME,in-vn15,VN-G15
+  - IN-NAME,in-vn16,VN-G16
+  - IN-NAME,in-vn17,VN-G17
+  - IN-NAME,in-vn18,VN-G18
+  - IN-NAME,in-vn19,VN-G19
+  - IN-NAME,in-vn20,VN-G20
   - MATCH,REJECT
