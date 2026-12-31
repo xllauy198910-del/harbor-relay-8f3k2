@@ -68,7 +68,7 @@ fi
     /- name:/   { name = $3 }
     /^    server:/ { server = $2 }
     /^    port:/   { print name, server, $2 }
-  ' "$APP_DIR/seeds/vn.yaml" | while read -r pname phost pport; do
+  ' "$APP_DIR/seeds/vn.yaml" "$APP_DIR/seeds/jp.yaml" | while read -r pname phost pport; do
     (
       out=$(nc -vz -w 5 "$phost" "$pport" 2>&1)
       rc=$?
