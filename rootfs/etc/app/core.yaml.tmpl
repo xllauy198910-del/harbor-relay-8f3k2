@@ -1,8 +1,7 @@
-# FINAL: single VN listener, fallback across the three verified VN
-# residential gateways in seeds/vn.yaml (VN-H1, VN-H2, VN-H3, in seed
-# order). Seeds are cert-only (no username/password).
+# VN final (single /ch/vn listener, fallback VN-H1..VN-H3) plus JP
+# test candidates JP-T1..JP-T20 on /ch/jp1../ch/jp20. Seeds cert-only.
 mode: rule
-log-level: warning
+log-level: info
 ipv6: false
 external-controller: 127.0.0.1:19090
 dns:
@@ -22,6 +21,206 @@ listeners:
     users:
       - username: u
         uuid: "${APP_UUID}"
+  - name: in-jp1
+    type: vless
+    port: 18201
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp1"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp2
+    type: vless
+    port: 18202
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp2"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp3
+    type: vless
+    port: 18203
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp3"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp4
+    type: vless
+    port: 18204
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp4"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp5
+    type: vless
+    port: 18205
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp5"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp6
+    type: vless
+    port: 18206
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp6"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp7
+    type: vless
+    port: 18207
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp7"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp8
+    type: vless
+    port: 18208
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp8"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp9
+    type: vless
+    port: 18209
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp9"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp10
+    type: vless
+    port: 18210
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp10"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp11
+    type: vless
+    port: 18211
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp11"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp12
+    type: vless
+    port: 18212
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp12"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp13
+    type: vless
+    port: 18213
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp13"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp14
+    type: vless
+    port: 18214
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp14"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp15
+    type: vless
+    port: 18215
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp15"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp16
+    type: vless
+    port: 18216
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp16"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp17
+    type: vless
+    port: 18217
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp17"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp18
+    type: vless
+    port: 18218
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp18"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp19
+    type: vless
+    port: 18219
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp19"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-jp20
+    type: vless
+    port: 18220
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp20"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
 proxy-providers:
   vn:
     type: file
@@ -32,6 +231,15 @@ proxy-providers:
       interval: 60
       timeout: 15000
       lazy: false
+  jp:
+    type: file
+    path: /tmp/lists/jp.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 120
+      timeout: 20000
+      lazy: true
 proxy-groups:
   - name: HOME-VN
     type: fallback
@@ -41,6 +249,126 @@ proxy-groups:
     interval: 60
     timeout: 15000
     lazy: false
+  - name: JP-G1
+    type: select
+    use:
+      - jp
+    filter: "^JP-T1$"
+  - name: JP-G2
+    type: select
+    use:
+      - jp
+    filter: "^JP-T2$"
+  - name: JP-G3
+    type: select
+    use:
+      - jp
+    filter: "^JP-T3$"
+  - name: JP-G4
+    type: select
+    use:
+      - jp
+    filter: "^JP-T4$"
+  - name: JP-G5
+    type: select
+    use:
+      - jp
+    filter: "^JP-T5$"
+  - name: JP-G6
+    type: select
+    use:
+      - jp
+    filter: "^JP-T6$"
+  - name: JP-G7
+    type: select
+    use:
+      - jp
+    filter: "^JP-T7$"
+  - name: JP-G8
+    type: select
+    use:
+      - jp
+    filter: "^JP-T8$"
+  - name: JP-G9
+    type: select
+    use:
+      - jp
+    filter: "^JP-T9$"
+  - name: JP-G10
+    type: select
+    use:
+      - jp
+    filter: "^JP-T10$"
+  - name: JP-G11
+    type: select
+    use:
+      - jp
+    filter: "^JP-T11$"
+  - name: JP-G12
+    type: select
+    use:
+      - jp
+    filter: "^JP-T12$"
+  - name: JP-G13
+    type: select
+    use:
+      - jp
+    filter: "^JP-T13$"
+  - name: JP-G14
+    type: select
+    use:
+      - jp
+    filter: "^JP-T14$"
+  - name: JP-G15
+    type: select
+    use:
+      - jp
+    filter: "^JP-T15$"
+  - name: JP-G16
+    type: select
+    use:
+      - jp
+    filter: "^JP-T16$"
+  - name: JP-G17
+    type: select
+    use:
+      - jp
+    filter: "^JP-T17$"
+  - name: JP-G18
+    type: select
+    use:
+      - jp
+    filter: "^JP-T18$"
+  - name: JP-G19
+    type: select
+    use:
+      - jp
+    filter: "^JP-T19$"
+  - name: JP-G20
+    type: select
+    use:
+      - jp
+    filter: "^JP-T20$"
 rules:
   - IN-NAME,in-vn,HOME-VN
+  - IN-NAME,in-jp1,JP-G1
+  - IN-NAME,in-jp2,JP-G2
+  - IN-NAME,in-jp3,JP-G3
+  - IN-NAME,in-jp4,JP-G4
+  - IN-NAME,in-jp5,JP-G5
+  - IN-NAME,in-jp6,JP-G6
+  - IN-NAME,in-jp7,JP-G7
+  - IN-NAME,in-jp8,JP-G8
+  - IN-NAME,in-jp9,JP-G9
+  - IN-NAME,in-jp10,JP-G10
+  - IN-NAME,in-jp11,JP-G11
+  - IN-NAME,in-jp12,JP-G12
+  - IN-NAME,in-jp13,JP-G13
+  - IN-NAME,in-jp14,JP-G14
+  - IN-NAME,in-jp15,JP-G15
+  - IN-NAME,in-jp16,JP-G16
+  - IN-NAME,in-jp17,JP-G17
+  - IN-NAME,in-jp18,JP-G18
+  - IN-NAME,in-jp19,JP-G19
+  - IN-NAME,in-jp20,JP-G20
   - MATCH,REJECT
